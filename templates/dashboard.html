@@ -1,0 +1,57 @@
+{% extends "home.html" %} {% block content %}
+<h1 class="h3 mb-3">Analytics dashboard</h1>
+<div class="card p-3 mb-3 text-center">
+  <div class="display-3 fw-bold text-info" id="total">{{ total }}</div>
+  Total students
+</div>
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card p-3 h-100">
+      <h2 class="h5">By department</h2>
+      <canvas id="dept"></canvas>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card p-3 h-100">
+      <h2 class="h5">By semester</h2>
+      <canvas id="sem"></canvas>
+    </div>
+  </div>
+  {% for title, labels, values in [('Department', depts, by_dept), ('Semester',
+  sems, by_sem)] %}
+  <div class="col-md-6">
+    <div class="card p-3">
+      <table class="table table-sm mb-0">
+        <tr>
+          <th>{{ title }}</th>
+          <th>Students</th>
+          <th>Share</th>
+        </tr>
+        {% for label in labels %}
+        <tr>
+          <td>{{ label }}</td>
+          <td>{{ values[loop.index0] }}</td>
+          <td>
+            {{ (100 * values[loop.index0] / total)|round(1) if total else 0 }}%
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %} {% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  Chart.defaults.color = '#dbe7f3';
+  new Chart(document.getElementById('dept'), {type: 'doughnut', data: {
+    labels: {{ depts|tojson }}, datasets: [{data: {{ by_dept|tojson }},
+    backgroundColor: ['#5fd0e6','#2a9d8f','#e9c46a','#e76f51','#9b7ede','#6c8ebf']}]},
+    options: {animation: {duration: 1500}}});
+  new Chart(document.getElementById('sem'), {type: 'bar', data: {
+    labels: {{ sems|tojson }}.map(n => 'Sem ' + n),
+    datasets: [{label: 'Students', data: {{ by_sem|tojson }}, backgroundColor: '#5fd0e6'}]},
+    options: {animation: {duration: 1500}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+</script>
+{% endblock %}

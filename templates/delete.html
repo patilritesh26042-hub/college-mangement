@@ -1,0 +1,14 @@
+{% extends "home.html" %} {% block content %}
+<div
+  class="card border-danger p-4 mx-auto text-center"
+  style="max-width: 480px"
+>
+  <h1 class="h4">Delete {{ s.name }} ({{ s.usn }})?</h1>
+  <p>This permanently removes the record.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}" />
+    <button class="btn btn-danger">Delete student</button>
+    <a class="btn btn-outline-light" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

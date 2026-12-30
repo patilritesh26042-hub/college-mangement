@@ -1,0 +1,21 @@
+{% extends "home.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:520px">
+  <h1 class="h3">{% block title %}Add student{% endblock %}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <input class="form-control mb-3" name="usn" value="{{ s.usn }}" placeholder="USN" required maxlength="20">
+    <input class="form-control mb-3" name="name" value="{{ s.name }}" placeholder="Full name" required maxlength="100">
+    <select class="form-select mb-3" name="department">
+      {% for d in depts %}<option {{ 'selected' if s.department == d }}>{{ d }}</option>{% endfor %}
+    </select>
+    <select class="form-select mb-3" name="semester">
+      {% for n in sems %}<option value="{{ n }}" {{ 'selected' if s.semester|string == n|string }}>Semester {{ n }}</option>{% endfor %}
+    </select>
+    <input class="form-control mb-3" type="email" name="email" value="{{ s.email or '' }}" placeholder="Email">
+    <input class="form-control mb-3" type="tel" name="phone" value="{{ s.phone or '' }}" placeholder="Phone" maxlength="15">
+    <button class="btn btn-info">Save student</button>
+    <a class="btn btn-link" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

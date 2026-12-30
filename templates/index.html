@@ -1,0 +1,45 @@
+{% extends "home.html" %}
+{% block content %}
+<h1 class="h3">Students</h1>
+<form class="row g-2 my-3">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ args.q }}" placeholder="Search by name or USN"></div>
+  <div class="col-md-3"><select class="form-select" name="department">
+    <option value="">All departments</option>
+    {% for d in depts %}<option {{ 'selected' if args.department == d }}>{{ d }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><select class="form-select" name="semester">
+    <option value="">All semesters</option>
+    {% for n in sems %}<option value="{{ n }}" {{ 'selected' if args.semester == n|string }}>Semester {{ n }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><button class="btn btn-info">Search</button>
+    <a class="btn btn-link" href="{{ url_for('index') }}">Clear</a></div>
+</form>
+<div class="card table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead><tr><th>USN</th><th>Name</th><th>Department</th><th>Semester</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for s in rows %}
+    <tr class="rise" style="animation-delay:{{ loop.index0 * 50 }}ms">
+      <td>{{ s.usn }}</td><td>{{ s.name }}</td><td>{{ s.department }}</td><td>{{ s.semester }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-info" href="{{ url_for('view', sid=s.id) }}">View</a>
+        {% if session.role == 'admin' %}
+        <a class="btn btn-sm btn-outline-warning" href="{{ url_for('update', sid=s.id) }}">Update</a>
+        <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete', sid=s.id) }}">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No students match. Clear the filters and try again.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="d-flex justify-content-between mt-3">
+  <span>Page {{ page }} of {{ pages }}, {{ total }} students</span>
+  <div>
+    {% if page > 1 %}<a class="btn btn-outline-light btn-sm" href="{{ url_for('index', page=page-1, **args) }}">Previous</a>{% endif %}
+    {% if page < pages %}<a class="btn btn-outline-light btn-sm" href="{{ url_for('index', page=page+1, **args) }}">Next</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

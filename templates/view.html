@@ -1,0 +1,14 @@
+{% extends "home.html" %} {% block content %}
+<div class="card p-4 mx-auto" style="max-width: 520px">
+  <h1 class="h3">{{ s.name }}</h1>
+  <dl class="row">
+    {% for key in ['usn', 'department', 'semester', 'email', 'phone'] %}
+    <dt class="col-4">{{ 'USN' if key == 'usn' else key|capitalize }}</dt>
+    <dd class="col-8">{{ s[key] or 'Not provided' }}</dd>
+    {% endfor %}
+  </dl>
+  <a class="btn btn-outline-light" href="{{ url_for('index') }}"
+    >Back to students</a
+  >
+</div>
+{% endblock %}
